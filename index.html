@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SK Fashion House | Your Style, Your Choice</title>
+<style>
+:root{--green:#168447;--deep:#0b6032;--pale:#eaf7ef;--ink:#17231b;--muted:#68756d;--line:#e5eee8;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Bengali",sans-serif;color:var(--ink);background:#fbfdfb}
+.top{background:var(--deep);color:white;text-align:center;padding:9px 14px;font-size:12px;letter-spacing:.2px}
+header{background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.nav{max-width:1120px;margin:auto;padding:16px 20px;display:flex;align-items:center;gap:22px}
+.logo{font-weight:900;color:var(--deep);font-size:21px;line-height:1.05;white-space:nowrap}.logo small{display:block;font-size:9px;letter-spacing:2.2px;color:#6b7b70;margin-top:5px}
+.search{flex:1;display:flex;background:#f4f8f5;border:1px solid var(--line);border-radius:30px;overflow:hidden}.search input{border:0;background:transparent;padding:12px 16px;outline:0;width:100%;font-size:14px}.search button{border:0;background:var(--green);color:white;padding:0 18px;font-size:17px}
+.cart{border:1px solid var(--line);background:white;border-radius:24px;padding:10px 14px;font-weight:700;color:var(--deep);white-space:nowrap}
+.links{max-width:1120px;margin:auto;padding:0 20px 13px;display:flex;gap:24px;overflow:auto}.links a{font-size:13px;color:#46564b;text-decoration:none;white-space:nowrap}
+main{max-width:1120px;margin:auto;padding:25px 20px 60px}
+.hero{background:linear-gradient(110deg,#e4f5e9,#f5fbf6 58%,#d2ecd9);border-radius:22px;min-height:300px;display:grid;grid-template-columns:1.2fr .8fr;overflow:hidden;align-items:center}
+.hero-copy{padding:42px}.eyebrow{color:var(--green);font-size:12px;font-weight:800;letter-spacing:1.8px}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.12;margin:14px 0;color:#123c24}.hero p{color:#52665a;line-height:1.7;max-width:440px;font-size:15px}.cta{display:inline-block;background:var(--green);color:white;text-decoration:none;padding:13px 22px;border-radius:28px;font-size:14px;font-weight:700;margin-top:10px}
+.hero-art{height:100%;min-height:260px;display:flex;align-items:center;justify-content:center;padding:25px}.shopping-bag{width:190px;height:200px;background:linear-gradient(145deg,#218b4c,#0c6033);border-radius:18px 18px 35px 35px;box-shadow:0 22px 35px #0b603333;display:flex;align-items:center;justify-content:center;color:white;font-size:25px;font-weight:900;transform:rotate(5deg);position:relative}.shopping-bag:before{content:"";position:absolute;width:76px;height:45px;border:8px solid #0c6033;border-bottom:0;border-radius:50px 50px 0 0;top:-38px}.shopping-bag span{text-align:center;line-height:1.2}.shopping-bag small{display:block;font-size:9px;letter-spacing:2px;margin-top:8px}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:34px 0 16px}.section-head h2{margin:0;font-size:22px}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.categories{display:grid;grid-template-columns:repeat(5,1fr);gap:13px}.cat{background:white;border:1px solid var(--line);border-radius:15px;padding:18px 10px;text-align:center;text-decoration:none;color:var(--ink);transition:.2s}.cat:hover{transform:translateY(-3px);border-color:#9bcdae}.cat-icon{width:56px;height:56px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:var(--pale);font-size:27px}.cat b{font-size:13px}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:15px 0}.filter{border:1px solid var(--line);border-radius:22px;padding:9px 14px;background:white;color:#435247;font-size:12px;cursor:pointer}.filter.active{background:var(--deep);color:white;border-color:var(--deep)}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.product{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden}.photo{height:175px;display:grid;place-items:center;font-size:58px;background:linear-gradient(140deg,#edf7ef,#d8eddf)}.product:nth-child(4n+2) .photo{background:linear-gradient(140deg,#f4f1e9,#e9e2d0)}.product:nth-child(4n+3) .photo{background:linear-gradient(140deg,#eef1f8,#dce4f3)}.product:nth-child(4n+4) .photo{background:linear-gradient(140deg,#f8eff3,#f0dce6)}
+.details{padding:13px}.tag{font-size:10px;color:var(--green);font-weight:800;text-transform:uppercase;letter-spacing:.8px}.details h3{font-size:14px;margin:7px 0}.price{font-size:16px;font-weight:800;color:var(--deep)}.details small{color:var(--muted);font-size:11px}.add{width:100%;border:0;background:var(--pale);color:var(--deep);padding:10px;border-radius:9px;margin-top:12px;font-weight:700;cursor:pointer}.add:hover{background:#d8efdf}
+.note{margin-top:25px;background:#fff8e8;border:1px solid #f2e5c5;border-radius:12px;padding:14px;color:#6b5625;font-size:12px;line-height:1.6}
+footer{background:#103e25;color:#e6f4e9;padding:30px 20px;text-align:center}footer b{font-size:18px}footer p{font-size:12px;color:#c0d8c7}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#123c24;color:white;padding:12px 18px;border-radius:30px;font-size:13px;display:none;z-index:9}
+@media(max-width:760px){.nav{gap:10px;flex-wrap:wrap}.logo{font-size:18px}.search{order:3;flex-basis:100%}.hero{grid-template-columns:1fr}.hero-copy{padding:28px 25px 10px}.hero-art{min-height:190px;padding:15px}.shopping-bag{width:140px;height:145px;font-size:20px}.categories{grid-template-columns:repeat(3,1fr)}.products{grid-template-columns:repeat(2,1fr);gap:11px}.photo{height:140px}.section-head h2{font-size:19px}}
+@media(max-width:380px){.categories{grid-template-columns:repeat(2,1fr)}.cart{padding:9px 10px;font-size:12px}}
+</style>
+</head>
+<body>
+<div class="top">✨ স্বাগতম SK Fashion House-এ — আপনার স্টাইল, আপনার পছন্দ</div>
+<header>
+  <div class="nav">
+    <div class="logo">SK FASHION HOUSE<small>YOUR STYLE, YOUR CHOICE</small></div>
+    <div class="search"><input id="search" type="search" placeholder="প্রোডাক্ট খুঁজুন..."><button aria-label="Search">⌕</button></div>
+    <button class="cart" onclick="showCart()">🛒 কার্ট (<span id="count">0</span>)</button>
+  </div>
+  <nav class="links"><a href="#home">হোম</a><a href="#categories">ক্যাটাগরি</a><a href="#products">সব প্রোডাক্ট</a><a href="#about">আমাদের সম্পর্কে</a><a href="#contact">যোগাযোগ</a></nav>
+</header>
+<main id="home">
+  <section class="hero">
+    <div class="hero-copy"><div class="eyebrow">WELCOME TO SK FASHION HOUSE</div><h1>নতুন স্টাইল,<br>নতুন পছন্দ।</h1><p>ফ্যাশন, গ্যাজেট ও দৈনন্দিন প্রয়োজনের পছন্দের জিনিস — সব এক জায়গায় খুঁজে নিন।</p><a class="cta" href="#products">এখনই ঘুরে দেখুন →</a></div>
+    <div class="hero-art"><div class="shopping-bag"><span>SK<small>FASHION HOUSE</small></span></div></div>
+  </section>
+  <div class="section-head" id="categories"><div><h2>ক্যাটাগরি অনুযায়ী কেনাকাটা</h2><p>আপনার পছন্দের বিভাগ বেছে নিন</p></div></div>
+  <div class="categories">
+    <a class="cat" href="#products" onclick="pick('Men')"><div class="cat-icon">👔</div><b>Men</b></a>
+    <a class="cat" href="#products" onclick="pick('Women')"><div class="cat-icon">👗</div><b>Women</b></a>
+    <a class="cat" href="#products" onclick="pick('Electronics')"><div class="cat-icon">🎧</div><b>Electronics</b></a>
+    <a class="cat" href="#products" onclick="pick('Beauty')"><div class="cat-icon">🧴</div><b>Beauty</b></a>
+    <a class="cat" href="#products" onclick="pick('Home')"><div class="cat-icon">🏠</div><b>Home & Kitchen</b></a>
+  </div>
+  <div class="section-head" id="products"><div><h2>জনপ্রিয় প্রোডাক্ট</h2><p>এগুলো আপাতত নমুনা পণ্য</p></div></div>
+  <div class="toolbar">
+    <button class="filter active" onclick="pick('All',this)">সব</button><button class="filter" onclick="pick('Men',this)">Men</button><button class="filter" onclick="pick('Women',this)">Women</button><button class="filter" onclick="pick('Electronics',this)">Electronics</button><button class="filter" onclick="pick('Beauty',this)">Beauty</button><button class="filter" onclick="pick('Home',this)">Home</button>
+  </div>
+  <div class="products" id="grid">
+    <article class="product" data-cat="Men" data-name="Men Casual Shirt"><div class="photo">👕</div><div class="details"><span class="tag">Men</span><h3>ক্যাজুয়াল শার্ট</h3><div class="price">₹ —</div><small>দাম ও সরবরাহকারী নিশ্চিত করতে হবে</small><button class="add" onclick="add('ক্যাজুয়াল শার্ট')">কার্টে যোগ করুন</button></div></article>
+    <article class="product" data-cat="Women" data-name="Women Handbag"><div class="photo">👜</div><div class="details"><span class="tag">Women</span><h3>স্টাইলিশ হ্যান্ডব্যাগ</h3><div class="price">₹ —</div><small>দাম ও সরবরাহকারী নিশ্চিত করতে হবে</small><button class="add" onclick="add('স্টাইলিশ হ্যান্ডব্যাগ')">কার্টে যোগ করুন</button></div></article>
+    <article class="product" data-cat="Electronics" data-name="Wireless Earbuds"><div class="photo">🎧</div><div class="details"><span class="tag">Electronics</span><h3>ওয়্যারলেস ইয়ারবাডস</h3><div class="price">₹ —</div><small>দাম ও সরবরাহকারী নিশ্চিত করতে হবে</small><button class="add" onclick="add('ওয়্যারলেস ইয়ারবাডস')">কার্টে যোগ করুন</button></div></article>
+    <article class="product" data-cat="Beauty" data-name="Skincare Set"><div class="photo">🧴</div><div class="details"><span class="tag">Beauty</span><h3>স্কিনকেয়ার সেট</h3><div class="price">₹ —</div><small>দাম ও সরবরাহকারী নিশ্চিত করতে হবে</small><button class="add" onclick="add('স্কিনকেয়ার সেট')">কার্টে যোগ করুন</button></div></article>
+    <article class="product" data-cat="Home" data-name="Home Organizer"><div class="photo">🧺</div><div class="details"><span class="tag">Home</span><h3>হোম অর্গানাইজার</h3><div class="price">₹ —</div><small>দাম ও সরবরাহকারী নিশ্চিত করতে হবে</small><button class="add" onclick="add('হোম অর্গানাইজার')">কার্টে যোগ করুন</button></div></article>
+    <article class="product" data-cat="Men" data-name="Sneakers"><div class="photo">👟</div><div class="details"><span class="tag">Men</span><h3>ক্যাজুয়াল স্নিকার্স</h3><div class="price">₹ —</div><small>দাম ও সরবরাহকারী নিশ্চিত করতে হবে</small><button class="add" onclick="add('ক্যাজুয়াল স্নিকার্স')">কার্টে যোগ করুন</button></div></article>
+    <article class="product" data-cat="Women" data-name="Fashion Dress"><div class="photo">👗</div><div class="details"><span class="tag">Women</span><h3>ফ্যাশন ড্রেস</h3><div class="price">₹ —</div><small>দাম ও সরবরাহকারী নিশ্চিত করতে হবে</small><button class="add" onclick="add('ফ্যাশন ড্রেস')">কার্টে যোগ করুন</button></div></article>
+    <article class="product" data-cat="Electronics" data-name="Smart Watch"><div class="photo">⌚</div><div class="details"><span class="tag">Electronics</span><h3>স্মার্টওয়াচ</h3><div class="price">₹ —</div><small>দাম ও সরবরাহকারী নিশ্চিত করতে হবে</small><button class="add" onclick="add('স্মার্টওয়াচ')">কার্টে যোগ করুন</button></div></article>
+  </div>
+  <div class="note">⚠️ এটি SK Fashion House-এর প্রথম বিনামূল্যের ডিজাইন ডেমো। এখানে দেখানো পণ্যগুলো নমুনা; এখনো আসল সাপ্লায়ার, স্টক, দাম, অর্ডার, পেমেন্ট বা ডেলিভারির সঙ্গে যুক্ত নয়। কাস্টমারের কাছ থেকে অর্ডার বা টাকা নেওয়ার আগে সব তথ্য যাচাই করে সেটআপ করতে হবে।</div>
+  <section id="about" class="section-head"><div><h2>SK Fashion House সম্পর্কে</h2><p>আপনার স্টাইল, আপনার পছন্দ — সহজ অনলাইন শপিংয়ের একটি নতুন ঠিকানা।</p></div></section>
+  <section id="contact" style="background:white;border:1px solid var(--line);padding:20px;border-radius:15px"><b>যোগাযোগ</b><p style="color:var(--muted);font-size:13px">অর্ডার ও সহযোগিতার যোগাযোগের তথ্য এখানে পরে যোগ করা হবে।</p></section>
+</main>
+<footer><b>SK FASHION HOUSE</b><p>Your Style, Your Choice.</p><p>© 2026 SK Fashion House · Demo Store</p></footer>
+<div class="toast" id="toast"></div>
+<script>
+let cart=[];let category='All';
+function notify(t){let el=document.getElementById('toast');el.textContent=t;el.style.display='block';setTimeout(()=>el.style.display='none',1900)}
+function add(name){cart.push(name);document.getElementById('count').textContent=cart.length;notify(name+' কার্টে যোগ হয়েছে (ডেমো)')}
+function showCart(){if(!cart.length){notify('তোমার কার্ট এখন খালি');return}alert('ডেমো কার্ট:\\n'+cart.map((x,i)=>(i+1)+'. '+x).join('\\n')+'\\n\\nএটি এখনো আসল অর্ডার সিস্টেম নয়।')}
+function pick(cat,btn){category=cat;document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');else{let b=[...document.querySelectorAll('.filter')].find(x=>x.textContent===cat);if(b)b.classList.add('active')}filter()}
+function filter(){let q=document.getElementById('search').value.toLowerCase();document.querySelectorAll('.product').forEach(p=>{let ok=(category==='All'||p.dataset.cat===category)&&p.dataset.name.toLowerCase().includes(q);p.style.display=ok?'':'none'})}
+document.getElementById('search').addEventListener('input',filter);
+</script>
+</body>
+</html>
