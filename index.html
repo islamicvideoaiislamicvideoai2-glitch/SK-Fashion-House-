@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -102,7 +103,7 @@ function notify(t){let el=document.getElementById('toast');el.textContent=t;el.s
 function add(name){cart.push(name);document.getElementById('count').textContent=cart.length;notify(name+' কার্টে যোগ হয়েছে')}
 function showCart(){
   if(!cart.length){notify('তোমার কার্ট এখন খালি');return}
-  document.getElementById('orderItems').textContent='তোমার পণ্য:\\n'+cart.map((x,i)=>(i+1)+'. '+x).join('\\n')+'\\n\\nমোট পণ্যের সংখ্যা: '+cart.length;
+  document.getElementById('orderItems').textContent='তোমার পণ্য:\n'+cart.map((x,i)=>(i+1)+'. '+x).join('\n')+'\n\nমোট পণ্যের সংখ্যা: '+cart.length;
   document.getElementById('orderModal').classList.add('show');
 }
 function closeOrder(){document.getElementById('orderModal').classList.remove('show')}
@@ -112,23 +113,38 @@ document.getElementById('search').addEventListener('input',filter);
 document.getElementById('orderForm').addEventListener('submit',async function(e){
   e.preventDefault();
   if(!cart.length){notify('কার্টে কোনো পণ্য নেই');closeOrder();return}
-  const btn=document.getElementById('sendBtn');btn.disabled=true;btn.textContent='পাঠানো হচ্ছে...';
-  const data=new FormData(this);
-  data.append('Products',cart.map((x,i)=>(i+1)+'. '+x).join('\n'));
-  data.append('Product count',String(cart.length));
+  const btn=document.getElementById('sendBtn');
+  btn.disabled=true;
+  btn.textContent='পাঠানো হচ্ছে...';
   try{
+    const data=Object.fromEntries(new FormData(this).entries());
+    data.Products=cart.map((x,i)=>(i+1)+'. '+x).join('\\n');
+    data['Product count']=String(cart.length);
     const response=await fetch('https://formsubmit.co/ajax/'+encodeURIComponent(ORDER_EMAIL),{
-      method:'POST',headers:{'Accept':'application/json'},body:data
+      method:'POST',
+      headers:{
+        'Content-Type':'application/json',
+        'Accept':'application/json'
+      },
+      body:JSON.stringify(data)
     });
     const result=await response.json();
     if(response.ok && (result.success===true || result.success==='true')){
-      this.reset();cart=[];document.getElementById('count').textContent='0';closeOrder();
-      notify('অর্ডার অনুরোধ পাঠানো হয়েছে। ইমেইল Activation প্রয়োজন হতে পারে।');
+      this.reset();
+      cart=[];
+      document.getElementById('count').textContent='0';
+      closeOrder();
+      notify('অর্ডার অনুরোধ গ্রহণ করা হয়েছে। প্রথমবার হলে ইমেইল নিশ্চিত করতে হবে।');
     }else{
-      notify('পাঠানো যায়নি। ইন্টারনেট ও FormSubmit Activation পরীক্ষা করো।');
+      const detail=result.message || result.error || 'FormSubmit অনুরোধ গ্রহণ করেনি';
+      notify('অর্ডার পাঠানো যায়নি: '+detail);
     }
-  }catch(err){notify('সংযোগ সমস্যা হয়েছে। আবার চেষ্টা করো।')}
-  finally{btn.disabled=false;btn.textContent='অর্ডার অনুরোধ পাঠান'}
+  }catch(err){
+    notify('সংযোগ বা সার্ভার সমস্যা হয়েছে। আবার চেষ্টা করো।');
+  }finally{
+    btn.disabled=false;
+    btn.textContent='অর্ডার অনুরোধ পাঠান';
+  }
 });
 document.getElementById('orderModal').addEventListener('click',function(e){if(e.target===this)closeOrder()});
 </script>
